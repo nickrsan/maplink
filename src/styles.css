@@ -1,0 +1,594 @@
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: #e2e8f0;
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --error-bg: #fef2f2;
+  --error-text: #991b1b;
+  --error-border: #fecaca;
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.maplink-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+.maplink-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.maplink-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.maplink-brand-mark {
+  font-size: 1.5rem;
+}
+
+.maplink-topbar-link {
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.maplink-topbar-link:hover {
+  text-decoration: underline;
+}
+
+.maplink-topbar-tagline {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.maplink-main-grid,
+.maplink-results-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .maplink-main-grid,
+  .maplink-results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.maplink-home-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.maplink-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.maplink-badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.maplink-title {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.maplink-section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.maplink-subtitle {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+/* Prominent "Always choose this decision" box */
+.maplink-always-box {
+  background: var(--accent-soft);
+  border: 2px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 24px;
+}
+
+.maplink-always-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.maplink-always-checkbox {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.maplink-always-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.maplink-always-text strong {
+  font-size: 1.02rem;
+  color: var(--text-primary);
+}
+
+.maplink-always-text span {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.maplink-section-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+/* Large Service Buttons */
+.maplink-big-buttons-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.maplink-big-service-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  background: #ffffff;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.maplink-big-service-btn:hover,
+.maplink-big-service-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.16);
+  outline: none;
+}
+
+.maplink-big-service-btn.is-preferred {
+  border-color: var(--accent-primary);
+  background: #f8faff;
+}
+
+.maplink-service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.maplink-service-google .maplink-service-icon {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.maplink-service-apple .maplink-service-icon {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.maplink-service-osm .maplink-service-icon {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.maplink-service-cartes .maplink-service-icon {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.maplink-service-android-intent .maplink-service-icon {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.maplink-service-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.maplink-service-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.maplink-preferred-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--accent-primary);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.maplink-service-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.maplink-service-arrow {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.maplink-extra-intent-row {
+  margin-top: 16px;
+}
+
+/* Converter inputs & buttons */
+.maplink-input-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.maplink-input-row,
+.maplink-copy-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.maplink-url-input,
+.maplink-select {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle);
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  background: #ffffff;
+}
+
+.maplink-url-input:focus,
+.maplink-select:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+}
+
+.maplink-readonly-input {
+  background: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+}
+
+.maplink-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.12s ease;
+}
+
+.maplink-primary-btn:hover {
+  background: var(--accent-primary-hover);
+}
+
+.maplink-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.maplink-secondary-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.maplink-error-banner {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.maplink-samples-row {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.maplink-samples-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.maplink-samples-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.maplink-sample-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: #f8fafc;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.maplink-sample-chip:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.maplink-share-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 22px;
+}
+
+/* Map Preview Card */
+.maplink-card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.maplink-coord-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  background: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+}
+
+.maplink-map-canvas {
+  width: 100%;
+  height: 380px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.maplink-original-url-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+
+.maplink-meta-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-right: 6px;
+}
+
+.maplink-code-inline {
+  word-break: break-all;
+  color: var(--text-primary);
+}
+
+/* Preference Manager Card on Homepage */
+.maplink-status-pill {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: var(--text-secondary);
+}
+
+.maplink-status-pill[data-status='auto'] {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.maplink-pref-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 18px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  .maplink-pref-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.maplink-pref-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.maplink-pref-feedback {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--success-text);
+}
+
+/* Auto-Redirect Fallback View */
+.maplink-autoredirect-shell {
+  max-width: 620px;
+  padding-top: 56px;
+}
+
+.maplink-fallback-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.maplink-fallback-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.maplink-text-link,
+.maplink-link-btn {
+  font-size: 0.9rem;
+  color: var(--accent-primary);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Custom Leaflet Pin Icon */
+.maplink-custom-div-icon {
+  background: transparent;
+  border: none;
+}
+
+.maplink-pin-wrapper {
+  position: relative;
+  width: 32px;
+  height: 42px;
+}
+
+.maplink-pin-badge {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--pin-color, #2563eb);
+}
