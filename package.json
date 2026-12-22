@@ -1,0 +1,24 @@
+{
+  "name": "maplink",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Universal map link converter and router supporting Google Maps, Apple Maps, OpenStreetMap, Cartes.app, and Android map intents.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.14",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}
